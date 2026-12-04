@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f7f5ef">
 <title>First Chapter Cafe — Menu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,11 +26,7 @@
 
   *{ margin:0; padding:0; box-sizing:border-box; }
   
-  html, body { 
-    overflow-x: hidden; 
-    width: 100%;
-    position: relative;
-  }
+  html, body { width: 100%; }
 
   html{ scroll-behavior:smooth; }
 
@@ -43,7 +39,7 @@
     -webkit-font-smoothing: antialiased;
     background-image: radial-gradient(rgba(120,110,90,.06) 1px, transparent 1px);
     background-size: 4px 4px;
-    touch-action: pan-y; 
+    touch-action: pan-y;
   }
 
   @keyframes floatLogo {
@@ -60,6 +56,7 @@
     height: 100vh;
     pointer-events: none;
     z-index: 9999;
+    opacity: .7;
   }
 
   .wrap{
@@ -97,7 +94,7 @@
     transform: scale(1.03);
   }
 
-  @media (max-width: 699px) {
+  @media (max-width: 200px) {
     .logo-header img {
       width: 130px;
     }
@@ -179,7 +176,7 @@
     z-index: 50;
     background-color: rgba(247, 245, 239, 0.95);
     backdrop-filter: blur(5px);
-    padding: 6rem 0 1rem 0;
+    padding: clamp(2.5rem, 8vw, 6rem) 0 .75rem;
     margin: 0 -1rem 1rem -1rem;
     border-bottom: 1px solid rgba(0,0,0,0.05);
   }
@@ -244,6 +241,7 @@
     -webkit-appearance: none;
     position: relative;
     user-select: none; 
+    min-height: 44px;
   }
 
   .nav-btn.active {
@@ -253,7 +251,12 @@
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   }
 
-  section.menu-block { scroll-margin-top: 180px; }
+  .nav-btn:focus-visible, a:focus-visible {
+    outline: 3px solid #8a6b3f;
+    outline-offset: 3px;
+  }
+
+  section.menu-block { scroll-margin-top: 150px; }
 
   /* ============ ESTRUTURA DO MENU ============ */
   section.menu-block{
@@ -297,8 +300,11 @@
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  @media (min-width: 700px) {
-    .menu-grid { grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; }
+  @media (min-width: 600px) {
+    .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+  }
+  @media (min-width: 1000px) {
+    .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
   }
 
   .item-card {
@@ -310,7 +316,7 @@
     background-color: #fff;
     box-shadow: 4px 4px 0px rgba(0,0,0,0.15); 
     width: 100%;
-    max-width: 360px; 
+    max-width: 420px;
     margin: 0 auto; 
   }
 
@@ -320,6 +326,9 @@
     aspect-ratio: 4 / 3; 
     background-color: var(--media-bg);
   }
+
+  .item-media img[style*="display: none"] { display: none; }
+  .item-media:has(img[style*="display: none"]) { background-image: linear-gradient(135deg, #ebe7de, #f7f5ef); }
 
   .item-media img {
     width: 100%;
@@ -404,6 +413,21 @@
   footer .allergen-title { font-weight: 600; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .5rem; }
   footer .allergen-list { font-size: .75rem; color: var(--ink-soft); line-height: 1.8; max-width: 700px; margin: 0 auto 1.5rem; }
   footer .warn { font-size: .75rem; font-style: italic; color: var(--ink-soft); max-width: 600px; margin: 0 auto; }
+
+  @media (max-width: 480px) {
+    .wrap { padding: .75rem .85rem 3rem; }
+    .hero h1 { font-size: clamp(1.35rem, 7vw, 1.75rem); letter-spacing: .1em; }
+    .hero .hours, .hero .address { font-size: .72rem; letter-spacing: .06em; }
+    .nav-container { margin-inline: -.85rem; }
+    .nav-scroll { gap: .45rem; padding-inline: .85rem; }
+    .nav-btn { padding: .5rem .85rem; font-size: .7rem; }
+    section.menu-block { padding-block: 1.5rem 2.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    #snowCanvas { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -424,7 +448,7 @@
       <div class="hours">Mon–Fri 9–16 · Sat 9–17 · Sun 10–17</div>
       <div class="address">
         16 Fade Street, Dublin 2 · 
-        <a href="https://instagram.com/firstchaptercafe" target="_blank">@firstchaptercafe</a>
+      <a href="https://instagram.com/firstchaptercafe" target="_blank" rel="noopener noreferrer">@firstchaptercafe</a>
       </div>
     </header>
   </div>
@@ -435,9 +459,9 @@
   </div>
 
   <!-- NAVEGAÇÃO FIXA -->
-  <div class="nav-container" id="navContainer">
+  <nav class="nav-container" id="navContainer" aria-label="Menu categories">
     <ul class="nav-scroll" id="navScroll">
-      <img src="images/gato.gif" alt="Gato" class="img-cat-walk" id="catWalker">
+      <li aria-hidden="true"><img src="images/gato.gif" alt="" class="img-cat-walk" id="catWalker"></li>
       <li><button class="nav-btn tab-btn active" data-target="brunch">Brunch</button></li>
       <li><button class="nav-btn tab-btn" data-target="bites-sweets">Bites & Sweets</button></li>
       <li><button class="nav-btn tab-btn" data-target="coffee-tea">Coffee & Tea</button></li>
@@ -447,7 +471,7 @@
       <li><button class="nav-btn tab-btn" data-target="beverages">Beverages & Juices</button></li>
       <li><button class="nav-btn tab-btn" data-target="smoothies">Smoothies</button></li>
     </ul>
-  </div>
+  </nav>
 
   <!-- ============ BRUNCH ============ -->
   <section class="menu-block active" id="brunch">
@@ -1112,194 +1136,113 @@
 </div>
 
 <script>
-  /* ============ EFEITO DE NEVE (TELA INTEIRA) ============ */
-  const canvas = document.getElementById('snowCanvas');
-  const ctx = canvas.getContext('2d');
-  let flakes = [];
-  let animationFrameId;
+  (() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+    let flakes = [];
+    let animationFrameId = 0;
+    let canvasWidth = 0;
+    let canvasHeight = 0;
 
-  function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-
-  function createFlakes() {
-    flakes = [];
-    const flakeCount = Math.floor(canvas.width / 10); 
-    for (let i = 0; i < flakeCount; i++) {
-      flakes.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        radius: Math.random() * 2.5 + 1, 
-        speedY: Math.random() * 0.8 + 0.2,
-        speedX: Math.random() * 0.5 - 0.25,
-        opacity: Math.random() * 0.5 + 0.5,
-        swing: Math.random() * Math.PI * 2
+    if (canvas && ctx && !reducedMotion) {
+      function resizeCanvas() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvasWidth = window.innerWidth;
+        canvasHeight = window.innerHeight;
+        canvas.width = Math.round(canvasWidth * ratio);
+        canvas.height = Math.round(canvasHeight * ratio);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        flakes = Array.from({ length: Math.min(90, Math.floor(canvasWidth / 14)) }, () => ({
+          x: Math.random() * canvasWidth, y: Math.random() * canvasHeight,
+          radius: Math.random() * 2 + 1, speedY: Math.random() * .7 + .2,
+          speedX: Math.random() * .4 - .2, opacity: Math.random() * .45 + .35,
+          swing: Math.random() * Math.PI * 2
+        }));
+      }
+      function drawFlakes() {
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+        flakes.forEach(flake => {
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${flake.opacity})`;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(0,0,0,.12)';
+          ctx.lineWidth = .5;
+          ctx.stroke();
+          flake.y += flake.speedY;
+          flake.swing += .01;
+          flake.x += Math.sin(flake.swing) * .4 + flake.speedX;
+          if (flake.y > canvasHeight) { flake.y = -8; flake.x = Math.random() * canvasWidth; }
+          if (flake.x > canvasWidth) flake.x = 0;
+          if (flake.x < 0) flake.x = canvasWidth;
+        });
+        animationFrameId = requestAnimationFrame(drawFlakes);
+      }
+      resizeCanvas();
+      drawFlakes();
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) cancelAnimationFrame(animationFrameId);
+        else drawFlakes();
       });
     }
-  }
 
-  function drawFlakes() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
-    flakes.forEach(f => {
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
-      ctx.fill();
+    const nav = document.getElementById('navScroll');
+    const cat = document.getElementById('catWalker');
+    const buttons = [...document.querySelectorAll('.tab-btn')];
+    const sections = [...document.querySelectorAll('.menu-block')];
+    if (!nav || !buttons.length || !sections.length) return;
 
-      ctx.strokeStyle = `rgba(0, 0, 0, 0.15)`;
-      ctx.lineWidth = 0.5;
-      ctx.stroke();
-
-      f.y += f.speedY;
-      f.swing += 0.01;
-      f.x += Math.sin(f.swing) * 0.5 + f.speedX;
-
-      if (f.y > canvas.height) {
-        f.y = -10;
-        f.x = Math.random() * canvas.width;
-      }
-      if (f.x > canvas.width) f.x = 0;
-      if (f.x < 0) f.x = canvas.width;
-    });
-
-    animationFrameId = requestAnimationFrame(drawFlakes);
-  }
-
-  resizeCanvas();
-  createFlakes();
-  drawFlakes();
-
-  window.addEventListener('resize', () => {
-    cancelAnimationFrame(animationFrameId);
-    resizeCanvas();
-    createFlakes();
-    drawFlakes();
-  });
-
-  /* ============ LÓGICA DAS ABAS + GATINHO + SCROLL SPY ============ */
-  const tabButtons = document.querySelectorAll('.tab-btn');
-  const sections = document.querySelectorAll('.menu-block');
-  const catWalker = document.getElementById('catWalker');
-  const navScroll = document.getElementById('navScroll');
-  const navContainer = document.getElementById('navContainer');
-
-  function moveCatTo(btn) {
-    if (!catWalker || !btn) return;
-    const btnRect = btn.getBoundingClientRect();
-    const containerRect = navScroll.getBoundingClientRect();
-    const btnCenter = (btnRect.left - containerRect.left) + navScroll.scrollLeft + (btnRect.width / 2);
-    const catWidth = catWalker.offsetWidth || 70;
-    const newLeft = btnCenter - (catWidth / 2);
-    catWalker.style.left = newLeft + 'px';
-  }
-
-  tabButtons.forEach(btn => {
-    btn.addEventListener('click', function() {
-      const targetId = this.getAttribute('data-target');
-      const targetSection = document.getElementById(targetId);
-      
-      tabButtons.forEach(b => b.classList.remove('active'));
-      this.classList.add('active');
-      moveCatTo(this);
-
-      const navHeight = navContainer.offsetHeight;
-      const sectionPosition = targetSection.offsetTop;
-      window.scrollTo({ top: sectionPosition - navHeight + 20, behavior: 'smooth' });
-    });
-  });
-
-  window.addEventListener('scroll', () => {
-    const navHeight = navContainer.offsetHeight;
-    let currentSectionId = '';
-
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop - navHeight - 50;
-      if (window.scrollY >= sectionTop) {
-        currentSectionId = section.getAttribute('id');
-      }
-    });
-
-    if (currentSectionId) {
-      const activeBtn = document.querySelector(`.tab-btn[data-target="${currentSectionId}"]`);
-      if (activeBtn && !activeBtn.classList.contains('active')) {
-        tabButtons.forEach(b => b.classList.remove('active'));
-        activeBtn.classList.add('active');
-        moveCatTo(activeBtn);
-        
-        const btnRect = activeBtn.getBoundingClientRect();
-        const containerRect = navScroll.getBoundingClientRect();
-        const scrollLeft = navScroll.scrollLeft;
-        const btnLeft = btnRect.left - containerRect.left + scrollLeft;
-        const btnCenter = btnLeft + (btnRect.width / 2);
-        const containerCenter = navScroll.clientWidth / 2;
-        
-        navScroll.scrollTo({ left: btnCenter - containerCenter, behavior: 'smooth' });
-      }
+    function moveCat(button) {
+      if (!cat || !button) return;
+      const navRect = nav.getBoundingClientRect();
+      const buttonRect = button.getBoundingClientRect();
+      const center = buttonRect.left - navRect.left + nav.scrollLeft + buttonRect.width / 2;
+      cat.style.left = `${center - cat.offsetWidth / 2}px`;
     }
-  });
-
-  window.addEventListener('load', () => {
-    const activeBtn = document.querySelector('.tab-btn.active');
-    setTimeout(() => moveCatTo(activeBtn), 100);
-  });
-
-  window.addEventListener('resize', () => {
-    const activeBtn = document.querySelector('.tab-btn.active');
-    moveCatTo(activeBtn);
-  });
-
-  navScroll.addEventListener('scroll', () => {
-    const activeBtn = document.querySelector('.tab-btn.active');
-    if (activeBtn) {
-      const btnRect = activeBtn.getBoundingClientRect();
-      const containerRect = navScroll.getBoundingClientRect();
-      const btnCenter = (btnRect.left - containerRect.left) + navScroll.scrollLeft + (btnRect.width / 2);
-      const catWidth = catWalker.offsetWidth || 70;
-      catWalker.style.left = (btnCenter - (catWidth / 2)) + 'px';
+    function setActive(id, center = false) {
+      const button = buttons.find(item => item.dataset.target === id);
+      if (!button) return;
+      buttons.forEach(item => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        if (active) item.setAttribute('aria-current', 'location');
+        else item.removeAttribute('aria-current');
+      });
+      moveCat(button);
+      if (center) nav.scrollTo({ left: button.offsetLeft - nav.clientWidth / 2 + button.offsetWidth / 2, behavior: reducedMotion ? 'auto' : 'smooth' });
     }
-  });
 
-  document.addEventListener('gesturestart', function (e) {
-    e.preventDefault();
-  });
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const target = document.getElementById(button.dataset.target);
+      if (!target) return;
+      setActive(target.id);
+      target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    }));
 
-  let isDown = false;
-  let startX;
-  let scrollLeft;
-
-  navScroll.addEventListener('mousedown', (e) => {
-    isDown = true;
-    navScroll.style.cursor = 'grabbing';
-    startX = e.pageX - navScroll.offsetLeft;
-    scrollLeft = navScroll.scrollLeft;
-  });
-
-  navScroll.addEventListener('mouseleave', () => {
-    isDown = false;
-    navScroll.style.cursor = 'grab';
-  });
-
-  navScroll.addEventListener('mouseup', () => {
-    isDown = false;
-    navScroll.style.cursor = 'grab';
-  });
-
-  navScroll.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
-    e.preventDefault(); 
-    const x = e.pageX - navScroll.offsetLeft;
-    const walk = (x - startX) * 1.5; 
-    navScroll.scrollLeft = scrollLeft - walk;
-  });
-
-  navScroll.addEventListener('wheel', (e) => {
-    if (e.deltaY !== 0) {
-      e.preventDefault();
-      navScroll.scrollLeft += e.deltaY;
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(visible.target.id, true);
+      }, { rootMargin: '-145px 0px -55% 0px', threshold: [0, .1, .25, .5] });
+      sections.forEach(section => observer.observe(section));
+    } else {
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const current = sections.filter(section => section.getBoundingClientRect().top < 170).pop();
+          if (current) setActive(current.id, true);
+          ticking = false;
+        });
+      }, { passive: true });
     }
-  }, { passive: false });
+    window.addEventListener('resize', () => moveCat(buttons.find(button => button.classList.contains('active'))), { passive: true });
+    nav.addEventListener('scroll', () => moveCat(buttons.find(button => button.classList.contains('active'))), { passive: true });
+    window.addEventListener('load', () => moveCat(buttons.find(button => button.classList.contains('active'))), { once: true });
+  })();
 </script>
 
 </body>
