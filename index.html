@@ -210,6 +210,14 @@
     padding: 1rem 1rem 4rem;
     position: relative;
     z-index: 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .5s ease;
+  }
+
+  .wrap.is-visible {
+    opacity: 1;
+    visibility: visible;
   }
 
   /* ============ ÁREA DA LOGO E HERO ============ */
@@ -1457,7 +1465,10 @@
     function dismissLoadingScreen() {
       if (dismissed) return;
       dismissed = true;
-      window.setTimeout(() => loadingScreen.classList.add('is-hidden'), 3900);
+      window.setTimeout(() => {
+        loadingScreen.classList.add('is-hidden');
+        document.querySelector('.wrap')?.classList.add('is-visible');
+      }, 3900);
       window.setTimeout(() => loadingScreen.remove(), 4700);
     }
     if (document.readyState === 'complete') dismissLoadingScreen();
