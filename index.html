@@ -42,6 +42,125 @@
     touch-action: pan-y;
   }
 
+  .loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--bg);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .7s ease, visibility .7s ease;
+  }
+
+  .loading-content > img {
+    width: min(190px, 48vw);
+    height: auto;
+    mix-blend-mode: multiply;
+    animation: loadingLogo 3.4s cubic-bezier(.22,.61,.36,1) forwards;
+  }
+
+  .loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .loading-corner {
+    position: absolute;
+    width: clamp(105px, 24vw, 190px);
+    height: auto;
+    opacity: .78;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  .loading-corner--bottom-left {
+    bottom: 0;
+    left: 0;
+    width: clamp(90px, 20vw, 145px);
+  }
+
+  .coffee-cup img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 420px) {
+    .loading-corner { width: 30vw; opacity: .68; }
+  }
+
+  .loading-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(1.25rem, 5vw, 1.8rem);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .loading-title span {
+    opacity: 0;
+    animation: revealLetter .45s ease forwards;
+    animation-delay: calc(var(--letter-index) * 85ms);
+  }
+
+  .loading-title .word-space { width: .4em; }
+
+  .loading-instagram {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin-top: -.55rem;
+    color: #263348;
+    font-family: var(--serif);
+    font-size: clamp(1.05rem, 4vw, 1.4rem);
+    letter-spacing: .06em;
+    opacity: 0;
+    animation: revealInstagram .5s ease 2s forwards;
+  }
+
+  .loading-instagram svg {
+    width: 25px;
+    height: 25px;
+    flex: 0 0 auto;
+  }
+
+  @keyframes revealLetter {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes revealInstagram {
+    to { opacity: 1; }
+  }
+
+  .loading-screen.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  @keyframes loadingLogo {
+    from { transform: scale(.78); opacity: .65; }
+    to { transform: scale(1.08); opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loading-screen,
+    .loading-content > img,
+    .loading-title span,
+    .loading-instagram { transition: none; animation: none; opacity: 1; transform: none; }
+  }
+
   @keyframes floatLogo {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-5px); }
@@ -158,6 +277,16 @@
     opacity: 0.9;
     z-index: 2; 
     position: relative;
+    animation: gentleZoom 24s ease-in-out infinite alternate;
+  }
+
+  @keyframes gentleZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .img-center { animation: none; }
   }
 
   @media (max-width:200px) {
@@ -325,6 +454,7 @@
     width: 100%;
     aspect-ratio: 4 / 3; 
     background-color: var(--media-bg);
+    overflow: hidden;
   }
 
   .item-media img[style*="display: none"] { display: none; }
@@ -335,6 +465,17 @@
     height: 100%;
     object-fit: cover; 
     display: block;
+    animation: gentlePhotoZoom 30s ease-in-out infinite alternate;
+  }
+
+  @keyframes gentlePhotoZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .img-center,
+    .item-media img { animation: none; }
   }
 
   .item-price-badge {
@@ -431,6 +572,30 @@
 </style>
 </head>
 <body>
+
+<div class="loading-screen" id="loadingScreen" role="status" aria-label="Loading First Chapter Cafe menu">
+  <div class="loading-corner loading-corner--bottom-left coffee-cup" aria-hidden="true">
+    <img src="images/chicara.png" alt="">
+  </div>
+  <div class="loading-content">
+    <img src="images/logo.png" alt="First Chapter Cafe">
+    <div class="loading-title" aria-hidden="true">
+      <span style="--letter-index: 0">F</span><span style="--letter-index: 1">i</span><span style="--letter-index: 2">r</span><span style="--letter-index: 3">s</span><span style="--letter-index: 4">t</span>
+      <span class="word-space" style="--letter-index: 5"></span>
+      <span style="--letter-index: 6">C</span><span style="--letter-index: 7">h</span><span style="--letter-index: 8">a</span><span style="--letter-index: 9">p</span><span style="--letter-index: 10">t</span><span style="--letter-index: 11">e</span><span style="--letter-index: 12">r</span>
+      <span class="word-space" style="--letter-index: 13"></span>
+      <span style="--letter-index: 14">C</span><span style="--letter-index: 15">a</span><span style="--letter-index: 16">f</span><span style="--letter-index: 17">e</span>
+    </div>
+    <div class="loading-instagram" aria-label="Instagram: firstchaptercafe">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="17.5" cy="6.8" r="1" fill="currentColor"/>
+      </svg>
+      <span>firstchaptercafe</span>
+    </div>
+  </div>
+</div>
 
 <!-- NEVE NA TELA INTEIRA -->
 <canvas id="snowCanvas"></canvas>
@@ -1242,6 +1407,21 @@
     window.addEventListener('resize', () => moveCat(buttons.find(button => button.classList.contains('active'))), { passive: true });
     nav.addEventListener('scroll', () => moveCat(buttons.find(button => button.classList.contains('active'))), { passive: true });
     window.addEventListener('load', () => moveCat(buttons.find(button => button.classList.contains('active'))), { once: true });
+  })();
+
+  (() => {
+    const loadingScreen = document.getElementById('loadingScreen');
+    if (!loadingScreen) return;
+    let dismissed = false;
+    function dismissLoadingScreen() {
+      if (dismissed) return;
+      dismissed = true;
+      window.setTimeout(() => loadingScreen.classList.add('is-hidden'), 3900);
+      window.setTimeout(() => loadingScreen.remove(), 4700);
+    }
+    if (document.readyState === 'complete') dismissLoadingScreen();
+    else window.addEventListener('load', dismissLoadingScreen, { once: true });
+    window.setTimeout(dismissLoadingScreen, 8000);
   })();
 </script>
 
