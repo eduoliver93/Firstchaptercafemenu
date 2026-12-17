@@ -42,6 +42,32 @@
     touch-action: pan-y;
   }
 
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: url("images/eotech-watermark.png") center / min(78vw, 420px) auto no-repeat;
+    opacity: .055;
+    pointer-events: none;
+  }
+
+  body::after {
+    content: "@eotech22";
+    position: fixed;
+    z-index: 0;
+    top: calc(50% + min(30.35vw, 163px) + .35rem);
+    left: 50%;
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: clamp(.62rem, 2vw, .8rem);
+    font-weight: 500;
+    letter-spacing: .12em;
+    opacity: .13;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
   .loading-screen {
     position: fixed;
     inset: 0;
@@ -455,6 +481,21 @@
     aspect-ratio: 4 / 3; 
     background-color: var(--media-bg);
     overflow: hidden;
+  }
+
+  .item-media:has(img[style*="display: none"])::after {
+    content: "";
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    left: 50%;
+    width: 36%;
+    max-width: 125px;
+    aspect-ratio: 4020 / 3126;
+    background: url("images/eotech-watermark.png") center / contain no-repeat;
+    opacity: .28;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
   }
 
   .item-media img[style*="display: none"] { display: none; }
